@@ -8,7 +8,7 @@
 // PARA PUBLICAR UNA VERSIÓN NUEVA: cambia VERSION (por ejemplo "1.0.1"). Es lo que ve la gente en el pie de página.
 
 // El prefijo de la caché es propio de esta app: la de Halloween vive en el mismo dominio y no se deben borrar entre sí.
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const PREFIJO_CACHE = "tarde-happy-city-";
 const CACHE_NAME = PREFIJO_CACHE + VERSION;
 const ESPERA_RED_MS = 4000;

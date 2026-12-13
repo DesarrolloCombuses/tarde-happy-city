@@ -6,7 +6,7 @@ El colaborador escribe su cédula, la página trae su nombre y cargo de la tabla
 
 Es la misma app de los obsequios de Halloween, reciclada: mismo diseño de pasos, panel, tiempo real y app instalable, con tema de Navidad y **tablas nuevas** en Supabase. Las tablas de Halloween (`acudientes` y `ninos`) no se tocan: su información sigue guardada como estaba.
 
-- `index.html`: formulario público, en tres pasos: 1) cédula y celular, 2) todos los hijos, 3) confirmar que están todos.
+- `index.html`: formulario público. El botón "Regístrate" del encabezado lleva al paso de la cédula. Va en tres pasos: 1) cédula y celular (se verifica que sea colaborador activo), 2) todos los hijos, 3) confirmar que están todos.
 - `admin.html`: panel del equipo y checklist del ingreso al evento. Solo entran las personas registradas como administradoras.
 
 HTML, CSS y JavaScript sin frameworks ni paso de compilación. La librería de Supabase se carga desde jsDelivr.

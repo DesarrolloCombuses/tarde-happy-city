@@ -36,19 +36,32 @@ h1{font:800 clamp(2.1rem,6.5vw,3.4rem)/1.02 var(--font-display);letter-spacing:-
 .hero-centrado .hero-arte{width:fit-content;margin:0 auto 1rem}
 .hero-centrado .sub{margin-inline:auto}
 
+/* Botón "Regístrate": lleva al paso de la cédula */
+.registro{display:flex;flex-direction:column;align-items:center;gap:.65rem;margin:1.5rem 0 .5rem}
+.btn-registro{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:min(100%,22rem);padding:1.2rem 1.6rem;font-size:1.25rem;text-decoration:none}
+.btn-registro::after{content:"→";content:"→" / "";font-size:1.3rem;line-height:1;transition:transform .2s}
+@media (hover:hover){.btn-registro:hover::after{transform:translateX(4px)}}
+.registro-ayuda{color:var(--muted);font-size:.88rem}
+
 /* Datos del evento: cuándo, hora y dónde */
 .evento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;list-style:none;margin:.5rem auto 1.4rem;padding:0;max-width:40rem}
 .evento li{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.85rem .75rem .9rem;border:1px solid var(--line);border-radius:1.1rem;background:var(--vidrio);backdrop-filter:var(--desenfoque);-webkit-backdrop-filter:var(--desenfoque)}
 .evento-icono{font-size:1.35rem;line-height:1.2}
 .evento-dato{color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .evento strong{font:700 1.02rem/1.25 var(--font-display);text-wrap:balance}
+/* En celular, una fila por dato (ícono a la izquierda), para que "Regístrate" se vea sin bajar */
 @media (max-width:560px){
-  .evento{grid-template-columns:1fr 1fr}
-  .evento li:last-child{grid-column:1/-1}
+  .evento{grid-template-columns:1fr;gap:.45rem;margin:.25rem auto 1.1rem}
+  .evento li{display:grid;grid-template-columns:2rem 1fr;column-gap:.75rem;align-items:center;justify-items:start;text-align:left;padding:.55rem .95rem}
+  .evento-icono{grid-row:1/3;justify-self:center;font-size:1.3rem}
 }
 
-/* En celular: árbol arriba y texto centrado */
+/* En celular: árbol arriba y texto centrado. En el formulario, árbol más pequeño para dejar sitio al botón */
 @media (max-width:520px){
   .hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:.75rem;padding-top:1.75rem}
   .hero-arte img{width:6rem}
+  .hero.hero-centrado{padding-top:1rem;padding-bottom:1.75rem}
+  .hero-centrado .hero-arte{margin-bottom:.35rem}
+  .hero-centrado .hero-arte img{width:4.25rem}
+  .registro{margin-top:1.25rem}
 }

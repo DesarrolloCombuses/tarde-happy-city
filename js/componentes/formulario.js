@@ -158,6 +158,16 @@ export function iniciarFormulario(){
     $("ccColaborador").focus();
   });
 
+  // "Regístrate" del encabezado: lleva al campo de la cédula. Si la persona ya va en el paso 2 o 3, la lleva
+  // a ese paso sin borrar lo escrito; si acaba de inscribirse, abre una inscripción nueva.
+  $("registrate").addEventListener("click", ev => {
+    ev.preventDefault();
+    if (!$("listo").classList.contains("hidden")){ $("otraInscripcion").click(); return; }
+    const paso = pasoActual();
+    irAPaso(paso);
+    if (paso === 1) $("ccColaborador").focus({ preventScroll: true });
+  });
+
   // Enter o el botón principal de cada paso
   form.addEventListener("submit", ev => {
     ev.preventDefault();

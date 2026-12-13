@@ -13,7 +13,7 @@ export function verificarPlazo(){
 
 function cerrar(titulo, texto){
   $("cerradoTitulo").textContent = titulo; $("cerradoTexto").textContent = texto;
-  $("cerrado").classList.remove("hidden"); $("form").classList.add("hidden");
+  $("cerrado").classList.remove("hidden"); $("form").classList.add("hidden"); $("registro").classList.add("hidden");
   $("plazo").dataset.estado = "cerrado";
 }
 
