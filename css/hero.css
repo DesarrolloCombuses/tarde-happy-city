@@ -30,7 +30,7 @@ h1{font:800 clamp(2.1rem,6.5vw,3.4rem)/1.02 var(--font-display);letter-spacing:-
 .plazo b{font:800 1.3rem/1 var(--font-display);color:var(--dorado)}
 .sub{color:var(--muted);margin:.9rem 0 0;max-width:36rem;text-wrap:pretty}
 
-/* Formulario: árbol, título, datos del evento, plazo y aviso del registro civil, todo centrado */
+/* Formulario: árbol, título, datos del evento y plazo, todo centrado */
 .hero-centrado{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:1.75rem}
 /* El árbol mide lo que mide la imagen: su halo (inset -40%) no debe salirse de la pantalla en celular */
 .hero-centrado .hero-arte{width:fit-content;margin:0 auto 1rem}
@@ -46,9 +46,6 @@ h1{font:800 clamp(2.1rem,6.5vw,3.4rem)/1.02 var(--font-display);letter-spacing:-
   .evento{grid-template-columns:1fr 1fr}
   .evento li:last-child{grid-column:1/-1}
 }
-
-/* Recordatorio del registro civil, debajo del texto del encabezado */
-.aviso-registro{max-width:36rem;margin:1.25rem auto 0;text-align:left}
 
 /* En celular: árbol arriba y texto centrado */
 @media (max-width:520px){

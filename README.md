@@ -1,6 +1,6 @@
 # Tarde de diversión en Happy City – Combuses
 
-Formulario web para inscribir a los hijos e hijas de los colaboradores de Combuses a la tarde de diversión en **Happy City (centro comercial Viva Envigado)**, el **viernes 18 de diciembre de 2026, de 3:00 a 5:00 p. m.** El evento es exclusivo para hijos de colaboradores, que comprueban el parentesco al llegar con el registro civil de nacimiento de cada niño.
+Formulario web para inscribir a los hijos e hijas de los colaboradores de Combuses a la tarde de diversión en **Happy City (centro comercial Viva Envigado)**, el **viernes 18 de diciembre de 2026, de 3:00 a 5:00 p. m.** El evento es exclusivo para hijos de colaboradores: al inscribirlos, el colaborador declara que son sus hijos.
 
 El colaborador escribe su cédula, la página trae su nombre y cargo de la tabla `employees` (solo empleados activos: conductores, administrativos, todos), y el colaborador inscribe a todos sus hijos en una sola inscripción con **nombre completo y edad** de cada uno. El equipo consulta, descarga en CSV y elimina inscripciones desde un panel con usuario y contraseña, y el día del evento lo usa como checklist para marcar quién ingresó.
 
@@ -94,7 +94,7 @@ Para publicar un cambio: cambia `VERSION` en `sw.js`, haz commit y `git push`. G
 
 El día del evento, el equipo entra a `admin.html` (en el celular o el computador) y usa el listado como checklist en la entrada de Happy City:
 
-- Revisa el registro civil de nacimiento del niño y toca **Asistió** (verde) o **No asistió** (rojo). Tocar otra vez el marcado lo deja pendiente, por si hubo un error.
+- Toca **Asistió** (verde) o **No asistió** (rojo) en cada niño. Tocar otra vez el marcado lo deja pendiente, por si hubo un error.
 - **Todos asistieron**, debajo del nombre del colaborador, marca de una vez a todos sus hijos.
 - Los contadores de arriba (Inscritos, Pendientes, Asistieron, No asistieron) también filtran el listado.
 - El buscador encuentra por cédula o nombre del colaborador, o por nombre del hijo, sin importar tildes ni mayúsculas.

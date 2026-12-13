@@ -21,7 +21,7 @@ form{padding:clamp(1.25rem,4vw,2rem);scroll-margin-top:1rem}
   .pasos li{flex-direction:column;gap:.3rem;padding:.5rem .25rem;text-align:center;font-size:.78rem}
 }
 
-/* Avisos importantes: la inscripción es una sola, y hay que llevar el registro civil */
+/* Avisos importantes: la inscripción es una sola, y datos del evento al terminar */
 .aviso-unico{display:flex;gap:.75rem;align-items:flex-start;margin:0 0 1.25rem;padding:.9rem 1rem;border:1px solid rgba(255,196,77,.45);border-radius:1rem;background:rgba(255,196,77,.08);color:var(--ink);font-size:.93rem;line-height:1.5}
 .aviso-unico::before{content:"!";content:"!" / "";flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--dorado);color:var(--acento-ink);font-weight:800;font-size:.85rem}
 .aviso-unico strong{color:var(--dorado)}

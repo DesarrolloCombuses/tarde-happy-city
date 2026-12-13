@@ -1,7 +1,6 @@
 -- Tarde de diversión en Happy City – Combuses
 -- Viernes 18 de diciembre de 2026, de 3:00 a 5:00 p. m., en Happy City (centro comercial Viva Envigado).
--- Exclusivo para los hijos e hijas de los colaboradores, que comprueban el parentesco el día del evento
--- con el registro civil de nacimiento de cada niño.
+-- Exclusivo para los hijos e hijas de los colaboradores (el colaborador lo declara al inscribirlos).
 --
 -- Crea tablas NUEVAS: happy_city_colaboradores y happy_city_hijos.
 -- NO modifica las tablas de Halloween (acudientes, ninos): sus datos quedan guardados como están.
@@ -109,7 +108,7 @@ create table if not exists public.happy_city_colaboradores (
   cargo           text,
   cedula          text not null check (cedula ~ '^[0-9]{6,10}$'),
   celular         text not null check (celular ~ '^3[0-9]{9}$'),
-  declara_hijos   boolean not null check (declara_hijos),   -- declara que son sus hijos y que llevará el registro civil
+  declara_hijos   boolean not null check (declara_hijos),   -- declara que los niños inscritos son sus hijos
   autoriza_datos  boolean not null check (autoriza_datos),  -- Ley 1581 de 2012; la fecha queda en creado_en
   creado_en       timestamptz not null default now(),
   constraint happy_city_colaboradores_cedula_key unique (cedula)
