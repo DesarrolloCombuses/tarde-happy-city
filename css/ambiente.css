@@ -1,0 +1,77 @@
+/* Fondo de noche de Navidad: cielo, estrellas, nieve y luces de colores. Todo decorativo y detrás del contenido. */
+.cielo{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(60rem 40rem at 8% -12%,rgba(55,214,138,.16),transparent 60%),
+    radial-gradient(50rem 36rem at 105% 108%,rgba(255,90,110,.14),transparent 60%),
+    radial-gradient(40rem 30rem at 92% 10%,rgba(255,194,51,.08),transparent 60%),
+    linear-gradient(180deg,#06122A 0%,#0A1B3C 55%,#06122A 100%);
+}
+
+/* Estrellas en dos capas que titilan a destiempo */
+.estrellas,.estrellas::after{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),
+    radial-gradient(1px 1px at 27% 8%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 41% 26%,#fff,transparent),
+    radial-gradient(1px 1px at 58% 12%,#fff,transparent),
+    radial-gradient(2px 2px at 73% 22%,#FFE9B8,transparent),
+    radial-gradient(1px 1px at 88% 6%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 94% 34%,#fff,transparent),
+    radial-gradient(1px 1px at 6% 46%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 33% 52%,#fff,transparent),
+    radial-gradient(1px 1px at 66% 44%,#fff,transparent),
+    radial-gradient(1px 1px at 82% 58%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 18% 72%,#fff,transparent),
+    radial-gradient(1px 1px at 52% 78%,#fff,transparent),
+    radial-gradient(1px 1px at 91% 84%,#fff,transparent);
+  opacity:.6;
+}
+.estrellas::after{content:"";transform:translate(3vw,6vh) scale(1.05);opacity:.4}
+@media (prefers-reduced-motion:no-preference){
+  .estrellas{animation:titilar 5s ease-in-out infinite alternate}
+  .estrellas::after{animation:titilar 7s ease-in-out -3s infinite alternate}
+}
+@keyframes titilar{from{opacity:.3}to{opacity:.75}}
+
+/* Nieve: dos capas de copos que caen a distinta velocidad.
+   Cada capa es un mosaico que se repite; sube un mosaico por encima de la pantalla y baja exactamente
+   esa altura, así la caída no tiene saltos. Solo se anima "transform" (no gasta repintando). */
+.nieve{position:absolute;left:0;right:0;bottom:0;background-repeat:repeat;will-change:transform}
+.n1{
+  top:-18rem;background-size:18rem 18rem;opacity:.7;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 22% 64%,#fff,transparent),
+    radial-gradient(2px 2px at 37% 30%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 51% 84%,#fff,transparent),
+    radial-gradient(2px 2px at 66% 46%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 79% 8%,#fff,transparent),
+    radial-gradient(2px 2px at 92% 70%,#fff,transparent);
+}
+.n2{
+  top:-28rem;background-size:28rem 28rem;opacity:.85;
+  background-image:
+    radial-gradient(3px 3px at 14% 40%,rgba(255,255,255,.95),transparent),
+    radial-gradient(2.5px 2.5px at 43% 10%,rgba(255,255,255,.9),transparent),
+    radial-gradient(3.5px 3.5px at 61% 62%,rgba(255,255,255,.85),transparent),
+    radial-gradient(2.5px 2.5px at 86% 34%,rgba(255,255,255,.9),transparent),
+    radial-gradient(3px 3px at 30% 88%,rgba(255,255,255,.85),transparent);
+}
+@media (prefers-reduced-motion:no-preference){
+  .n1{animation:nevar1 16s linear infinite}
+  .n2{animation:nevar2 22s linear infinite}
+}
+@keyframes nevar1{to{transform:translate3d(0,18rem,0)}}
+@keyframes nevar2{to{transform:translate3d(0,28rem,0)}}
+
+/* Guirnalda de luces de Navidad en el borde de arriba (assets/img/guirnalda.svg, que titila sola) */
+.guirnalda{
+  position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;height:3rem;
+  background:url("../assets/img/guirnalda.svg") 0 0/12rem 3rem repeat-x;
+  filter:drop-shadow(0 0 6px rgba(255,214,120,.35));
+}
+@media (max-width:520px){
+  .guirnalda{height:2.4rem;background-size:9.6rem 2.4rem}
+}

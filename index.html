@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarde de diversión en Happy City – Combuses</title>
+<meta name="description" content="Inscribe a tus hijos a la tarde de diversión de Combuses en Happy City, Viva Envigado: viernes 18 de diciembre de 3:00 a 5:00 p. m.">
+<meta name="theme-color" content="#06122A">
+<meta name="color-scheme" content="dark">
+<!-- Evita que iOS convierta cédulas y celulares en enlaces de llamada -->
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="assets/img/arbol.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Happy City">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ambiente.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/formulario.css">
+<link rel="preconnect" href="https://cbplebkmxrkaafqdhiyi.supabase.co">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<!-- Fondo decorativo: luces de Navidad, estrellas y nieve -->
+<div class="cielo" aria-hidden="true">
+  <div class="estrellas"></div>
+  <div class="nieve n1"></div>
+  <div class="nieve n2"></div>
+  <div class="guirnalda"></div>
+</div>
+
+<div class="wrap">
+
+  <header class="barra">
+    <img class="logo" src="assets/img/marca/combuses-logo-negativo.png" alt="Combuses" width="623" height="125">
+    <span class="marca">Navidad 2026</span>
+  </header>
+
+  <div class="hero hero-centrado">
+    <div>
+      <div class="hero-arte"><img src="assets/img/arbol.svg" alt="" width="120" height="120" fetchpriority="high"></div>
+      <h1>Tarde de diversión en <span class="brillo">Happy City</span></h1>
+      <!-- Datos del evento: si cambian, cámbialos también en el mensaje final (más abajo) -->
+      <ul class="evento" aria-label="Datos del evento">
+        <li><span class="evento-icono" aria-hidden="true">📅</span><span class="evento-dato">Cuándo</span><strong>Viernes 18 de diciembre</strong></li>
+        <li><span class="evento-icono" aria-hidden="true">🕒</span><span class="evento-dato">Hora</span><strong>3:00 a 5:00 p. m.</strong></li>
+        <li><span class="evento-icono" aria-hidden="true">📍</span><span class="evento-dato">Dónde</span><strong>Happy City, C. C. Viva Envigado</strong></li>
+      </ul>
+      <div class="plazo" id="plazo">Inscripciones abiertas</div>
+      <p class="sub">Exclusivo para los hijos e hijas de los colaboradores de Combuses, de 0 a 12 años. Con tu cédula inscribes a todos tus hijos en una sola inscripción. Inscripciones hasta el <span id="textoCierre">miércoles 16 de diciembre de 2026</span>.</p>
+      <p class="aviso-unico aviso-registro" role="note"><span><strong>Lleva el registro civil de nacimiento de cada niño.</strong> Al llegar se revisa para comprobar que es tu hijo o hija.</span></p>
+    </div>
+  </div>
+
+  <div id="cerrado" class="closed hidden" role="status">
+    <h2 id="cerradoTitulo">Inscripciones cerradas</h2>
+    <p id="cerradoTexto"></p>
+  </div>
+
+  <div id="mensaje" class="msg hidden" role="status" aria-live="polite"></div>
+
+  <!-- La inscripción va en tres pasos, uno a la vez (js/componentes/pasos.js). El botón principal de cada paso es
+       "submit" para que Enter avance; js/componentes/formulario.js decide qué hacer según el paso. -->
+  <form id="form" novalidate>
+    <ol class="pasos" aria-label="Pasos de la inscripción">
+      <li data-paso-marca="1" aria-current="step"><span>1</span>Tu cédula</li>
+      <li data-paso-marca="2"><span>2</span>Tus hijos</li>
+      <li data-paso-marca="3"><span>3</span>Confirmar</li>
+    </ol>
+
+    <!-- Paso 1: el colaborador se identifica -->
+    <section class="paso" data-paso="1" aria-labelledby="tituloPaso1">
+      <h2 class="paso-titulo" id="tituloPaso1" tabindex="-1">Identifícate con tu cédula</h2>
+      <p class="paso-ayuda">Ten a mano el nombre completo y la edad de <strong>todos</strong> tus hijos de 0 a 12 años: solo puedes inscribirte una vez.</p>
+      <!-- "densa": en escritorio el celular sube junto a la cédula; en celular el nombre queda justo debajo de la cédula -->
+      <div class="grid densa">
+        <div>
+          <label for="ccColaborador">Cédula <span class="hint">Traemos tu nombre y cargo</span></label>
+          <input id="ccColaborador" inputmode="numeric" required maxlength="10" autocomplete="off" aria-describedby="colaborador">
+          <div class="error" id="e-ccColaborador"></div>
+        </div>
+        <!-- Nombre y cargo del colaborador encontrado; lo llena js/componentes/colaborador.js -->
+        <div class="full empleado hidden" id="colaborador" role="status" aria-live="polite"></div>
+        <div>
+          <label for="celular">Celular <span class="hint">10 dígitos, ej. 3001234567</span></label>
+          <input id="celular" type="tel" inputmode="numeric" required maxlength="10">
+          <div class="error" id="e-celular"></div>
+        </div>
+      </div>
+      <div class="paso-acciones">
+        <button class="btn" type="submit" id="continuar">Continuar</button>
+      </div>
+    </section>
+
+    <!-- Paso 2: todos los hijos de una vez -->
+    <section class="paso hidden" data-paso="2" aria-labelledby="tituloPaso2">
+      <h2 class="paso-titulo" id="tituloPaso2" tabindex="-1">Inscribe a todos tus hijos</h2>
+      <div class="empleado saludo">
+        <strong id="saludoNombre"></strong>
+        <span id="saludoCargo"></span>
+        <button type="button" class="enlace" id="cambiarCedula">Cambiar cédula</button>
+      </div>
+      <p class="aviso-unico" role="note"><span><strong>Es una sola inscripción.</strong> Agrega aquí a todos tus hijos e hijas de 0 a 12 años: después de enviarla no podrás agregar más ni hacer cambios.</span></p>
+      <div id="hijos"></div>
+      <button class="btn ghost agregar" type="button" id="agregar">Agregar otro hijo o hija</button>
+      <p class="resumen" id="resumen"></p>
+      <div class="checks">
+        <div>
+          <label class="check"><input type="checkbox" id="declara" required>
+            <span>Declaro que los niños inscritos son mis hijos y que el día del evento presentaré el registro civil de nacimiento de cada uno para comprobarlo.</span>
+          </label>
+          <div class="error" id="e-declara"></div>
+        </div>
+        <div>
+          <label class="check"><input type="checkbox" id="autoriza" required>
+            <span>Autorizo a Combuses para el tratamiento de los datos personales de mis hijos inscritos, con el fin de organizar la tarde de diversión, conforme a la Ley 1581 de 2012.</span>
+          </label>
+          <div class="error" id="e-autoriza"></div>
+        </div>
+      </div>
+      <div class="paso-acciones">
+        <button class="btn" type="submit" id="revisar">Revisar inscripción</button>
+      </div>
+    </section>
+
+    <!-- Paso 3: confirmar que están todos antes de enviar -->
+    <section class="paso hidden" data-paso="3" aria-labelledby="tituloPaso3">
+      <h2 class="paso-titulo" id="tituloPaso3" tabindex="-1">¿Están todos tus hijos?</h2>
+      <p class="paso-ayuda" id="confirmaTexto"></p>
+      <ul class="confirma-lista" id="confirmaLista"></ul>
+      <p class="aviso-unico" role="note"><span>Revisa que no te falte ninguno. <strong>Después de inscribir no podrás agregar más hijos.</strong></span></p>
+      <div class="paso-acciones">
+        <button class="btn" type="submit" id="enviar">Sí, están todos: inscribir</button>
+        <button class="btn ghost" type="button" id="volver">No, volver y agregar</button>
+      </div>
+    </section>
+  </form>
+
+  <!-- Inscripción terminada -->
+  <section id="listo" class="listo hidden" tabindex="-1" aria-labelledby="listoTitulo">
+    <h2 id="listoTitulo">¡Inscripción completa!</h2>
+    <p id="listoTexto"></p>
+    <ul class="confirma-lista" id="listoLista"></ul>
+    <p class="aviso-unico" role="note"><span>Los esperamos el <strong>viernes 18 de diciembre, de 3:00 a 5:00 p. m.</strong>, en Happy City (C. C. Viva Envigado). Lleva el registro civil de nacimiento de cada niño.</span></p>
+    <button class="btn ghost" type="button" id="otraInscripcion">Inscribir a otro colaborador</button>
+  </section>
+
+  <footer class="pie">
+    <span>Combuses · Tarde de diversión en Happy City 2026</span>
+    <span class="pie-acciones">
+      <button class="btn ghost hidden" type="button" id="instalarApp">Instalar app</button>
+      <button class="version" type="button" id="appVersion" title="Buscar actualización">v…</button>
+    </span>
+  </footer>
+</div>
+
+<!-- Tarjeta de cada hijo o hija; la clona js/componentes/hijos.js -->
+<template id="tplHijo">
+  <div class="nino">
+    <div class="nino-top">
+      <h3 data-titulo>Hijo o hija 1</h3>
+      <button type="button" class="quitar" data-quitar>Quitar</button>
+    </div>
+    <div class="grid grid-hijo">
+      <div>
+        <label data-for="nombres">Nombres y apellidos</label>
+        <input data-campo="nombres" maxlength="80" autocomplete="off" autocapitalize="words">
+        <div class="error" data-error="nombres"></div>
+      </div>
+      <div>
+        <label data-for="edad">Edad</label>
+        <!-- Las edades (de 0 a EDAD_MAX años) las agrega js/componentes/hijos.js -->
+        <select data-campo="edad">
+          <option value="">Selecciona</option>
+        </select>
+        <div class="error" data-error="edad"></div>
+      </div>
+    </div>
+  </div>
+</template>
+</body>
+</html>

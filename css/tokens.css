@@ -1,0 +1,46 @@
+/* Tema "noche de Navidad": colores, tipografías y efectos compartidos */
+:root{
+  color-scheme: dark;
+
+  /* Fondos y superficies */
+  --bg:#06122A;
+  --surface:#0E1F42;
+  --vidrio:rgba(12,26,58,.66);
+  --campo:rgba(255,255,255,.05);
+  --campo-hover:rgba(255,255,255,.08);
+  --line:rgba(165,195,255,.17);
+  --line-fuerte:rgba(165,195,255,.34);
+
+  /* Texto */
+  --ink:#F3F7FF;
+  --muted:#A9B9DA;
+
+  /* Acentos: dorado (botones, foco, paso actual), rojo y verde navideños (adornos) */
+  --acento:#FFC233;
+  --acento-ink:#1C1300;
+  --dorado:#FFD465;
+  --rojo:#FF5A6E;
+  --verde:#37D68A;
+  --degradado:linear-gradient(135deg,#FFE27A 0%,#FFC233 50%,#FF9F2E 100%);
+  --brillo-acento:0 10px 30px -10px rgba(255,194,51,.7);
+
+  /* Estados */
+  --ok:#7EE2A0; --ok-bg:rgba(46,160,90,.15);
+  --err:#FF8A80; --err-bg:rgba(255,77,77,.13);
+  --focus:#FFD465; --focus-anillo:rgba(255,194,51,.3);
+
+  /* Forma */
+  --radio:1.5rem;
+  --sombra:0 30px 80px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
+  --desenfoque:blur(16px) saturate(140%);
+
+  /* Tipografías */
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* En celular el vidrio pasa a fondo casi opaco: desenfocar el fondo animado en cada cuadro
+   gasta batería y traba el desplazamiento en Android de gama baja */
+@media (max-width:640px){
+  :root{--desenfoque:none;--vidrio:rgba(10,22,50,.93)}
+}

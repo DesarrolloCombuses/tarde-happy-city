@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40">
+  <!-- Un tramo de la guirnalda de luces; ambiente.css lo repite a lo ancho de la pantalla -->
+  <defs>
+    <filter id="brillo" x="-100%" y="-60%" width="300%" height="220%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .foco { animation: titilar 2.8s ease-in-out infinite; }
+      .f2 { animation-delay: -.7s; }
+      .f3 { animation-delay: -1.4s; }
+      .f4 { animation-delay: -2.1s; }
+      @keyframes titilar { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    }
+  </style>
+  <path d="M0 4 Q80 26 160 4" fill="none" stroke="#24352C" stroke-width="1.6"/>
+  <g fill="#34463B">
+    <rect x="17.5" y="8" width="5" height="5" rx="1"/>
+    <rect x="57.5" y="13.3" width="5" height="5" rx="1"/>
+    <rect x="97.5" y="13.3" width="5" height="5" rx="1"/>
+    <rect x="137.5" y="8" width="5" height="5" rx="1"/>
+  </g>
+  <g filter="url(#brillo)">
+    <ellipse class="foco" cx="20" cy="19" rx="4.2" ry="6.4" fill="#FF5A6E"/>
+    <ellipse class="foco f2" cx="60" cy="24.3" rx="4.2" ry="6.4" fill="#FFD465"/>
+    <ellipse class="foco f3" cx="100" cy="24.3" rx="4.2" ry="6.4" fill="#37D68A"/>
+    <ellipse class="foco f4" cx="140" cy="19" rx="4.2" ry="6.4" fill="#6EA8FF"/>
+  </g>
+</svg>

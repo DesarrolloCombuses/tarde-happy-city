@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Tarde de diversión en Happy City – Combuses",
+  "short_name": "Happy City",
+  "description": "Inscripción de los hijos de los colaboradores de Combuses a la tarde de diversión en Happy City, Viva Envigado.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06122A",
+  "theme_color": "#06122A",
+  "icons": [
+    { "src": "assets/iconos/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/iconos/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/iconos/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,74 @@
+/* Listado de inscritos: en pantallas anchas sale de la columna del formulario para que la tabla respire */
+.lista{margin-top:3rem;margin-inline:calc((100% - min(64rem, max(100%, 100vw - 4rem))) / 2)}
+.lista header{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.lista h2{font:700 1.5rem/1.2 var(--font-display);letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:.6rem}
+
+/* Contadores de asistencia que también filtran el listado */
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.85rem}
+.filtro{display:inline-flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:2.75rem;padding:.4rem .95rem;border:1px solid var(--line-fuerte);border-radius:999px;background:rgba(255,255,255,.04);color:var(--muted);font:600 .9rem/1 var(--font-body);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.filtro b{font:800 1.1rem/1 var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.filtro.si b{color:var(--ok)}
+.filtro.no b{color:var(--err)}
+.filtro[aria-pressed="true"]{border-color:var(--acento);background:rgba(255,194,51,.12);color:var(--ink)}
+.buscador{margin-bottom:.25rem}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:1.15rem;background:var(--vidrio);box-shadow:var(--sombra);backdrop-filter:var(--desenfoque);-webkit-backdrop-filter:var(--desenfoque)}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.92rem}
+th,td{text-align:left;padding:.75rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:rgba(255,255,255,.02)}
+td:nth-child(3){white-space:nowrap}
+td:first-child{min-width:12rem}
+td:last-child{width:1%;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background-color .15s}
+.familia td:first-child{font-weight:700}
+.familia .enlace{display:block;font-weight:600}
+.empty{padding:2rem 1.25rem;color:var(--muted);margin:0;text-align:center}
+.empty::before{content:"🎄";content:"🎄" / "";display:block;font-size:2.2rem;margin-bottom:.4rem}
+
+/* Asistencia de cada niño: "Asistió" / "No asistió"; el marcado se rellena de verde o rojo */
+.asistencia{display:flex;gap:.45rem}
+.boton-asistencia{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.6rem;padding:.45rem .85rem;border:1px solid var(--line-fuerte);border-radius:.8rem;background:rgba(255,255,255,.04);color:var(--muted);font:600 .9rem/1.1 var(--font-body);white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.boton-asistencia.si::before{content:"✓";content:"✓" / ""}
+.boton-asistencia.no::before{content:"✕";content:"✕" / ""}
+.boton-asistencia.si[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#06240F}
+.boton-asistencia.no[aria-pressed="true"]{background:var(--err);border-color:var(--err);color:#2A0505}
+.marca-info{margin-top:.35rem;font-size:.78rem}
+
+/* Eliminar inscripción: discreto, para no tocarlo por error durante el ingreso al evento */
+.eliminar{background:none;border:1px solid transparent;border-radius:999px;color:var(--err);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;padding:.25rem .7rem;transition:background-color .15s,border-color .15s}
+
+@media (hover:hover){
+  tbody tr:hover{background:rgba(255,255,255,.03)}
+  .eliminar:hover{background:var(--err-bg);border-color:rgba(255,138,128,.3)}
+  .boton-asistencia[aria-pressed="false"]:hover,.filtro:hover{border-color:var(--acento);color:var(--ink)}
+}
+@media (pointer:coarse){
+  .eliminar{min-height:2.75rem;padding-inline:1rem;background:var(--err-bg)}
+  .boton-asistencia{min-height:3rem}
+}
+
+/* En celular la tabla pasa a tarjetas, sin desplazamiento lateral.
+   Columnas: 1 colaborador, 2 hijo o hija, 3 edad, 4 asistencia, 5 eliminar.
+   Los hijos de un mismo colaborador quedan unidos en un solo bloque. */
+@media (max-width:640px){
+  .lista header .btn{flex:1 1 100%}
+  .filtros{display:grid;grid-template-columns:1fr 1fr}
+  .tablewrap{overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  table{min-width:0;font-size:.95rem}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  table,tbody{display:block}
+  tbody tr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.7rem 1.4rem;padding:1rem 1.1rem;margin-bottom:.75rem;background:var(--vidrio);border:1px solid var(--line);border-radius:1.1rem}
+  td{display:block;padding:0;border:0;min-width:0;width:auto}
+  td:empty{display:none}
+  td:nth-child(1){order:1;flex:1 1 0;min-width:0}
+  td:nth-child(5){order:2;flex:none;width:auto;margin:-.35rem -.5rem 0 0}
+  td:nth-child(2){order:3;flex:1 1 100%;font-weight:600;font-size:1.02rem}
+  td:nth-child(3){order:4;flex:0 1 auto}
+  td:nth-child(4){order:5;flex:1 1 100%}
+  td[data-label]::before{content:attr(data-label);display:block;margin-bottom:.1rem;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  tbody tr.familia td:nth-child(2){padding-top:.75rem;border-top:1px solid var(--line)}
+  tbody tr:has(+ tr:not(.familia)){margin-bottom:0;border-bottom-style:dashed;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  tbody tr:not(.familia){border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+  .empty{background:var(--vidrio);border:1px solid var(--line);border-radius:1.1rem}
+}
