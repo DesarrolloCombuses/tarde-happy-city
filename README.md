@@ -1,6 +1,6 @@
 # Tarde de diversión en Happy City – Combuses
 
-Formulario web para inscribir a los hijos e hijas de los colaboradores de Combuses a la tarde de diversión en **Happy City (centro comercial Viva Envigado)**, el **viernes 18 de diciembre de 2026, de 3:00 a 5:00 p. m.** El evento es exclusivo para hijos de colaboradores: al inscribirlos, el colaborador declara que son sus hijos.
+Formulario web para inscribir a los hijos e hijas de los colaboradores de Combuses a la tarde de diversión en **Happy City (centro comercial Viva Envigado)**, el **viernes 18 de diciembre de 2026, de 2:00 a 5:00 p. m.** El evento es exclusivo para hijos de colaboradores: al inscribirlos, el colaborador declara que son sus hijos.
 
 El colaborador escribe su cédula, la página trae su nombre y cargo de la tabla `employees` (solo empleados activos: conductores, administrativos, todos), y el colaborador inscribe a todos sus hijos en una sola inscripción con **nombre completo y edad** de cada uno. El equipo consulta, descarga en CSV y elimina inscripciones desde un panel con usuario y contraseña, y el día del evento lo usa como checklist para marcar quién ingresó.
 
@@ -38,7 +38,7 @@ La URL del proyecto y la clave pública (`sb_publishable_…`) están en `js/con
 
 - El público (rol `anon`) no tiene permiso para leer, modificar ni borrar las tablas. Solo puede llamar a dos funciones:
   - `happy_city_buscar_colaborador(cedula)`: devuelve **solo nombre y cargo** de un empleado **activo**. Nunca salario, teléfono ni ningún otro dato de `employees`.
-  - `happy_city_inscribir(...)`: vuelve a validar en el servidor el plazo, que la cédula sea de un empleado activo, la declaración de que son sus hijos, la autorización de datos, la edad (0 a 12 años), que no se repita un hijo en la misma inscripción y que el colaborador no se haya inscrito antes, y guarda al colaborador con sus hijos juntos o no guarda nada. El nombre y el cargo se toman de `employees`, no de lo que envíe el navegador.
+  - `happy_city_inscribir(...)`: vuelve a validar en el servidor el plazo, que la cédula sea de un empleado activo, la declaración de que son sus hijos, la autorización de datos, la edad (0 a 15 años), que no se repita un hijo en la misma inscripción y que el colaborador no se haya inscrito antes, y guarda al colaborador con sus hijos juntos o no guarda nada. El nombre y el cargo se toman de `employees`, no de lo que envíe el navegador.
 - Las dos funciones admiten máximo 40 consultas por conexión cada 10 minutos (tabla `consultas_publicas`), para que nadie pueda sacar la lista de empleados probando cédulas. Solo responden dentro del plazo de inscripción.
 - La tabla `employees` no se modifica: las inscripciones guardan `empleado_id` sin llave foránea, para no afectar a las otras aplicaciones que la usan.
 - Con la seguridad por filas (RLS) de Supabase, solo quien está en `administradores` puede ver y eliminar. Al eliminar un colaborador se eliminan sus hijos.
@@ -115,7 +115,7 @@ El día del evento, el equipo entra a `admin.html` (en el celular o el computado
 | Árbol del encabezado y de la pestaña         | `assets/img/arbol.svg` |
 | Columnas del CSV                             | `js/servicios/exportacion.js` |
 
-Si cambias la edad máxima, actualiza también los textos "de 0 a 12 años" de `index.html` (las opciones de edad del formulario salen solas de `EDAD_MAX`).
+Si cambias la edad máxima, actualiza también los textos "de 0 a 15 años" de `index.html` (las opciones de edad del formulario salen solas de `EDAD_MAX`).
 
 ## Estructura
 
@@ -144,7 +144,7 @@ js/
 Tablas nuevas en Supabase:
 
 - `happy_city_colaboradores`: el colaborador que inscribe. `empleado_id`, nombre y cargo (tomados de `employees`), cédula (única), celular, declaración de que son sus hijos, autorización de datos y fecha de inscripción.
-- `happy_city_hijos`: colaborador, orden en el formulario, nombres y apellidos, edad (0 a 12 años) y asistencia al evento (`asistio`, `no_asistio` o vacía = pendiente, con la hora y el correo de quien la marcó).
+- `happy_city_hijos`: colaborador, orden en el formulario, nombres y apellidos, edad (0 a 15 años) y asistencia al evento (`asistio`, `no_asistio` o vacía = pendiente, con la hora y el correo de quien la marcó).
 
 Compartidas con Halloween: `administradores` (equipo del panel) y `consultas_publicas` (límite de consultas, se limpia sola).
 

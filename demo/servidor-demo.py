@@ -27,7 +27,7 @@ DEMO = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(DEMO)
 
 # Reglas del evento: las mismas de la función happy_city_inscribir del SQL
-EDAD_MAX, MAX_HIJOS = 12, 10
+EDAD_MAX, MAX_HIJOS = 15, 10
 
 # Empleados ficticios (hacen las veces de la tabla employees)
 EMPLEADOS = [

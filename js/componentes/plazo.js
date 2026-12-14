@@ -7,7 +7,8 @@ export function verificarPlazo(){
   if (ahora < PLAZO.inicio){ cerrar("Las inscripciones aún no han abierto", "Abren el " + PLAZO.textoInicio + "."); plazo.textContent = "Abre el " + PLAZO.textoInicio; return false; }
   if (ahora > PLAZO.cierre){ cerrar("Inscripciones cerradas", "El plazo terminó el " + PLAZO.textoCierre + " a las 11:59 p. m."); plazo.textContent = "Plazo terminado"; return false; }
   const dias = Math.ceil((PLAZO.cierre - ahora) / 86400000);
-  plazo.innerHTML = dias <= 1 ? "<b>Último día</b> para inscribirse" : "Quedan <b>" + dias + "</b> días";
+  plazo.innerHTML = dias <= 1 ? "<b>Hoy</b><span>es el último día</span><span class=\"plazo-cuenta\">para inscribirse</span>"
+    : "<span>Plazo máximo:</span> <b>" + PLAZO.textoCierreCorto + "</b><span class=\"plazo-cuenta\">· quedan " + dias + " días</span>";
   return true;
 }
 

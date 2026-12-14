@@ -1,5 +1,5 @@
 -- Tarde de diversión en Happy City – Combuses
--- Viernes 18 de diciembre de 2026, de 3:00 a 5:00 p. m., en Happy City (centro comercial Viva Envigado).
+-- Viernes 18 de diciembre de 2026, de 2:00 a 5:00 p. m., en Happy City (centro comercial Viva Envigado).
 -- Exclusivo para los hijos e hijas de los colaboradores (el colaborador lo declara al inscribirlos).
 --
 -- Crea tablas NUEVAS: happy_city_colaboradores y happy_city_hijos.
@@ -131,7 +131,7 @@ create index if not exists happy_city_hijos_colaborador_id_idx on public.happy_c
 -- Edades permitidas: deben coincidir con EDAD_MAX de js/config.js y c_edad_max de happy_city_inscribir.
 -- Se vuelve a crear en cada ejecución, para poder cambiar la edad máxima y ejecutar el SQL otra vez.
 alter table public.happy_city_hijos drop constraint if exists happy_city_hijos_edad_check;
-alter table public.happy_city_hijos add constraint happy_city_hijos_edad_check check (edad between 0 and 12);
+alter table public.happy_city_hijos add constraint happy_city_hijos_edad_check check (edad between 0 and 15);
 
 -- 3. Permisos -----------------------------------------------------------------------
 
@@ -218,7 +218,7 @@ set search_path = ''
 as $$
 declare
   -- Reglas del evento: deben coincidir con js/config.js
-  c_edad_max   constant int := 12;
+  c_edad_max   constant int := 15;
   c_max_hijos  constant int := 10;
 
   v_cedula     text := btrim(coalesce(p_colaborador->>'cedula', ''));
