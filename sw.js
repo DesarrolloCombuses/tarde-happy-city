@@ -1,4 +1,4 @@
-// Service worker – Tarde de diversión en Happy City, Combuses
+// Service worker – Tarde de juegos y diversión en Happy City, Combuses
 // Estrategia:
 //   - Archivos propios (HTML, JS, CSS, imágenes): primero la red (siempre lo último publicado); si no hay red, la caché.
 //   - Supabase, la librería de Supabase (jsDelivr) y Google Fonts: directo a la red, NUNCA se guardan en caché.
@@ -8,7 +8,7 @@
 // PARA PUBLICAR UNA VERSIÓN NUEVA: cambia VERSION (por ejemplo "1.0.1"). Es lo que ve la gente en el pie de página.
 
 // El prefijo de la caché es propio de esta app: la de Halloween vive en el mismo dominio y no se deben borrar entre sí.
-const VERSION = "1.0.3";
+const VERSION = "1.0.4";
 const PREFIJO_CACHE = "tarde-happy-city-";
 const CACHE_NAME = PREFIJO_CACHE + VERSION;
 const ESPERA_RED_MS = 4000;

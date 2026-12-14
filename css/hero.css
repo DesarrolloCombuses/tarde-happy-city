@@ -39,6 +39,14 @@ h1{font:800 clamp(2.1rem,6.5vw,3.4rem)/1.02 var(--font-display);letter-spacing:-
 .sub{color:var(--muted);margin:.9rem 0 0;max-width:36rem;text-wrap:pretty}
 .plazo-maximo{display:block;margin-top:.35rem;color:var(--ink)}
 
+/* Lo que incluye, requisito y puntualidad (debajo del botón, para no empujarlo hacia abajo en celular) */
+.detalles{display:grid;gap:.5rem;list-style:none;margin:1.1rem auto 0;padding:0;max-width:36rem;text-align:left}
+.detalles li{display:grid;grid-template-columns:1.6rem 1fr;gap:.65rem;align-items:start;padding:.7rem .95rem;border:1px solid var(--line);border-radius:1rem;background:var(--vidrio);color:var(--muted);font-size:.93rem;line-height:1.45}
+.detalles strong{color:var(--ink)}
+.detalles-icono{font-size:1.15rem;line-height:1.3;text-align:center}
+.detalles .importante{border-color:rgba(255,194,51,.45);background:rgba(255,194,51,.10);color:var(--ink)}
+.detalles .importante strong{color:var(--dorado)}
+
 /* Formulario: árbol, título, datos del evento y plazo, todo centrado */
 .hero-centrado{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:1.75rem}
 /* El árbol mide lo que mide la imagen: su halo (inset -40%) no debe salirse de la pantalla en celular */

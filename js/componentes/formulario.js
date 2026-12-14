@@ -137,7 +137,7 @@ function mostrarListo(familia){
   form.reset(); reiniciarHijos(); reiniciarColaborador(); irAPaso(1, { enfocar: false });
   form.classList.add("hidden");
   $("listoTexto").textContent = familia.colaborador + (n === 1 ? ", quedó inscrito 1 hijo o hija" : ", quedaron inscritos " + n + " hijos")
-    + " para la tarde de diversión en Happy City:";
+    + " para la tarde de juegos y diversión en Happy City:";
   pintarLista($("listoLista"), familia.hijos);
   $("listo").classList.remove("hidden");
   $("listo").scrollIntoView({ block: "start" });
