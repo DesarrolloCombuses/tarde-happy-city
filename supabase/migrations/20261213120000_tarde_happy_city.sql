@@ -159,13 +159,14 @@ create policy "admins eliminan hijos" on public.happy_city_hijos
 
 -- 4. Plazo de inscripción (el público no la puede llamar) ---------------------------
 -- Debe coincidir con PLAZO de js/config.js. Hora de Colombia (-05).
+-- El 16 de diciembre se amplió hasta el jueves 17 a las 12:00 del mediodía (antes: miércoles 16, 11:59 p. m.).
 create or replace function public.happy_city_inscripciones_abiertas()
 returns boolean
 language sql
 stable
 set search_path = ''
 as $$
-  select now() between '2026-12-13 00:00:00-05'::timestamptz and '2026-12-16 23:59:59-05'::timestamptz;
+  select now() between '2026-12-13 00:00:00-05'::timestamptz and '2026-12-17 12:00:00-05'::timestamptz;
 $$;
 revoke execute on function public.happy_city_inscripciones_abiertas() from public, anon, authenticated;
 
