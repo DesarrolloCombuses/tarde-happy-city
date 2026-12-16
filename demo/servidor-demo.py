@@ -52,6 +52,18 @@ def plazo():
     return fecha("inicio"), fecha("cierre")
 
 
+def aforo():
+    """El mismo AFORO de js/config.js. Para probar el cupo lleno con pocos datos: AFORO_DEMO=5 python demo/servidor-demo.py"""
+    if os.environ.get("AFORO_DEMO"):
+        return int(os.environ["AFORO_DEMO"])
+    texto = open(os.path.join(RAIZ, "js", "config.js"), encoding="utf-8").read()
+    return int(re.search(r"export const AFORO = (\d+)", texto).group(1))
+
+
+def cupos_libres():
+    return aforo() - len(familias) - sum(len(f["happy_city_hijos"]) for f in familias)
+
+
 def abiertas():
     inicio, cierre = plazo()
     return inicio <= datetime.now(timezone.utc) <= cierre
@@ -100,6 +112,8 @@ def buscar_colaborador(p, token):
         return rechazo("no_es_empleado")
     if ya_inscrito(cedula):
         return rechazo("ya_inscrito")
+    if cupos_libres() < 2:
+        return {"ok": False, "codigo": "aforo_lleno", "libres": max(cupos_libres(), 0)}
     return {"ok": True, "nombre": e["nombre"], "cargo": e["cargo"]}
 
 
@@ -139,6 +153,10 @@ def inscribir(p, token):
             return invalido(hijo + f"selecciona una edad de 0 a {EDAD_MAX} años.")
         filas.append({"id": str(uuid.uuid4()), "orden": i, "nombres": limpio, "edad": int(edad),
                       "asistencia": None, "asistencia_en": None, "asistencia_por": None})
+
+    libres = cupos_libres()
+    if libres < 1 + len(filas):
+        return {"ok": False, "codigo": "aforo_lleno", "libres": max(libres, 0), "ocupa": 1 + len(filas)}
 
     familias.append({"id": str(uuid.uuid4()), "nombre": e["nombre"], "cargo": e["cargo"], "cedula": cedula, "celular": celular,
                      "creado_en": datetime.now(timezone.utc).isoformat(), "happy_city_hijos": filas})

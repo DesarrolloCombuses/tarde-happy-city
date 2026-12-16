@@ -30,6 +30,8 @@ HTML, CSS y JavaScript sin frameworks ni paso de compilación. La librería de S
 
    Para quitarle el acceso: `delete from public.administradores where email = 'persona@combuses.com';` (lo quita de los dos paneles).
 
+**Aforo:** máximo 120 personas inscritas entre colaboradores e hijos (cada uno cuenta 1). Lo controla el servidor (`happy_city_cupos_libres()` en el SQL, revisada al buscar la cédula y otra vez al guardar, con un candado para inscripciones simultáneas). Cuando no alcanzan los cupos, el formulario dice que el aforo ya se llenó. Si se elimina una inscripción en el panel, sus cupos quedan libres. Para cambiarlo: `AFORO` en `js/config.js` y el 120 de `happy_city_cupos_libres()`.
+
 **Apagar el formulario:** se cierra solo al terminar el plazo. Para cerrarlo antes (por ejemplo, si se llenó el cupo), ejecuta `supabase/desactivar-formulario.sql`; para encenderlo otra vez, `supabase/activar-formulario.sql`. Los datos guardados no se borran.
 
 La URL del proyecto y la clave pública (`sb_publishable_…`) están en `js/config.js`. **Nunca pongas ahí la clave secreta** (`service_role` o `sb_secret_…`).

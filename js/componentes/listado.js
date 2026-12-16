@@ -1,4 +1,5 @@
 import { $ } from "../utilidades/dom.js";
+import { AFORO } from "../config.js";
 import { txtEdad, fmtHora } from "../utilidades/fechas.js";
 import { listarFamilias, eliminarFamilia, escucharInscripciones, marcarAsistencia } from "../servicios/inscripciones.js";
 import { generarCSV, descargarCSV } from "../servicios/exportacion.js";
@@ -64,7 +65,8 @@ function pintarListado(){
   lista.forEach(({ f, hijos }) => hijos.forEach((h, i) => tb.appendChild(filaHijo(f, h, i === 0))));
 
   $("resumenLista").textContent = !familias.length ? ""
-    : (mostrados === total ? "" : "Mostrando " + mostrados + " de " + total + " niños · ") + familias.length + (familias.length === 1 ? " colaborador inscrito." : " colaboradores inscritos.");
+    : (mostrados === total ? "" : "Mostrando " + mostrados + " de " + total + " niños · ") + familias.length + (familias.length === 1 ? " colaborador inscrito." : " colaboradores inscritos.")
+      + " Aforo: " + (familias.length + total) + " de " + AFORO + " personas.";
   $("vacio").textContent = familias.length ? "Nadie coincide con la búsqueda o el filtro." : TEXTO_VACIO;
   $("vacio").classList.toggle("hidden", mostrados > 0);
   if (foco){ const el = tb.querySelector('[data-foco="' + foco + '"]'); if (el) el.focus(); }

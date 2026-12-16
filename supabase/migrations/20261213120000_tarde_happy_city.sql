@@ -170,9 +170,23 @@ as $$
 $$;
 revoke execute on function public.happy_city_inscripciones_abiertas() from public, anon, authenticated;
 
+-- Aforo del evento: máximo 120 personas inscritas entre colaboradores e hijos (cada colaborador cuenta 1 y cada hijo 1).
+-- Debe coincidir con AFORO de js/config.js. Devuelve los cupos que quedan (el público no la puede llamar).
+-- Si el equipo elimina una inscripción desde el panel, sus cupos quedan libres otra vez.
+create or replace function public.happy_city_cupos_libres()
+returns int
+language sql
+stable
+set search_path = ''
+as $$
+  select 120 - (select count(*) from public.happy_city_colaboradores)::int - (select count(*) from public.happy_city_hijos)::int;
+$$;
+revoke execute on function public.happy_city_cupos_libres() from public, anon, authenticated;
+
 -- 5. Funciones públicas ------------------------------------------------------------
 -- Responden { ok: true, ... } o { ok: false, codigo, ... } con codigo:
 --   fuera_de_plazo | demasiadas_consultas | no_es_empleado | ya_inscrito | datos_invalidos (con "mensaje")
+--   aforo_lleno (con "libres": cupos que quedan, y al inscribir "ocupa": cupos que necesitaba la inscripción)
 
 -- Al escribir la cédula en el formulario: { ok: true, nombre, cargo }
 create or replace function public.happy_city_buscar_colaborador(p_cedula text)
@@ -184,6 +198,7 @@ as $$
 declare
   v_cedula    text := btrim(coalesce(p_cedula, ''));
   v_empleado  record;
+  v_libres    int;
 begin
   if not public.happy_city_inscripciones_abiertas() then
     return jsonb_build_object('ok', false, 'codigo', 'fuera_de_plazo');
@@ -201,6 +216,11 @@ begin
   end if;
   if exists (select 1 from public.happy_city_colaboradores where cedula = v_cedula) then
     return jsonb_build_object('ok', false, 'codigo', 'ya_inscrito');
+  end if;
+  -- Cada inscripción ocupa al menos 2 cupos (el colaborador y un hijo)
+  v_libres := public.happy_city_cupos_libres();
+  if v_libres < 2 then
+    return jsonb_build_object('ok', false, 'codigo', 'aforo_lleno', 'libres', greatest(v_libres, 0));
   end if;
   return jsonb_build_object('ok', true, 'nombre', v_empleado.nombre, 'cargo', v_empleado.cargo);
 end;
@@ -231,6 +251,7 @@ declare
   v_limpio     text;   -- nombre sin espacios de más: así se guarda
   v_nombre     text;   -- el mismo en minúsculas, para detectar repetidos
   v_nombres    text[] := '{}';
+  v_libres     int;
 begin
   if not public.happy_city_inscripciones_abiertas() then
     return jsonb_build_object('ok', false, 'codigo', 'fuera_de_plazo');
@@ -283,6 +304,14 @@ begin
       return jsonb_build_object('ok', false, 'codigo', 'datos_invalidos', 'mensaje', 'Hijo o hija ' || v_n || ': selecciona una edad de 0 a ' || c_edad_max || ' años.');
     end if;
   end loop;
+
+  -- Aforo: el candado hace que las inscripciones que llegan al mismo tiempo se revisen una por una,
+  -- para que entre todas no pasen del límite. Se suelta solo al terminar.
+  perform pg_advisory_xact_lock(hashtext('happy_city_aforo'));
+  v_libres := public.happy_city_cupos_libres();
+  if v_libres < 1 + v_n then
+    return jsonb_build_object('ok', false, 'codigo', 'aforo_lleno', 'libres', greatest(v_libres, 0), 'ocupa', 1 + v_n);
+  end if;
 
   -- Guardar colaborador e hijos juntos
   begin

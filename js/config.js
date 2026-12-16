@@ -18,6 +18,9 @@ export const PLAZO = {
 export const ZONA_HORARIA = "America/Bogota";
 export const EDAD_MAX = 15;  // Pueden asistir hijos de 0 a EDAD_MAX años
 export const MAX_HIJOS = 10; // Máximo de hijos por colaborador
+// Aforo: máximo de personas inscritas entre colaboradores e hijos (cada uno cuenta 1).
+// Lo controla el servidor (happy_city_cupos_libres del SQL); aquí se usa para los textos y el panel.
+export const AFORO = 120;
 
 export const NOMBRE_CSV = "combuses-happy-city-2026.csv";
 

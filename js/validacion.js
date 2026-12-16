@@ -1,4 +1,4 @@
-import { EDAD_MAX } from "./config.js";
+import { EDAD_MAX, AFORO } from "./config.js";
 
 // Reglas del evento. Cada validador devuelve el mensaje de error, o "" si el valor es válido.
 // El servidor repite estas reglas (supabase/migrations) y además revisa los duplicados contra la base.
@@ -32,3 +32,7 @@ export const validarEdad = ed =>
 export const MENSAJE_NO_EMPLEADO = "Esta cédula no aparece como colaborador activo de Combuses. Si crees que es un error, comunícate con Gestión Humana.";
 export const MENSAJE_YA_INSCRITO = "Ya tienes una inscripción con esta cédula. Si necesitas agregar o corregir a tus hijos, comunícate con Gestión Humana.";
 export const MENSAJE_DEMASIADAS_CONSULTAS = "Hiciste muchas consultas seguidas. Espera unos minutos e intenta de nuevo.";
+export const MENSAJE_AFORO_LLENO = "El aforo ya se llenó: se completaron los " + AFORO + " cupos del evento entre colaboradores e hijos.";
+// Quedan cupos, pero no alcanzan para todos los de esta inscripción (el colaborador cuenta 1 y cada hijo 1)
+export const mensajeAforoInsuficiente = (libres, ocupa) =>
+  "El aforo ya se llenó: solo " + (libres === 1 ? "queda 1 cupo" : "quedan " + libres + " cupos") + " y tu inscripción ocupa " + ocupa + " (tú y tus hijos).";

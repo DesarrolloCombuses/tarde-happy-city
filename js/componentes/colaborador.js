@@ -1,6 +1,7 @@
 import { $, marcarError } from "../utilidades/dom.js";
 import { buscarColaborador } from "../servicios/inscripciones.js";
 import * as reglas from "../validacion.js";
+import { cerrarPorAforo } from "./plazo.js";
 
 // Al escribir la cédula se busca al colaborador activo en Supabase y se muestran su nombre y cargo.
 // El servidor solo devuelve esos dos datos y limita las consultas por conexión.
@@ -23,6 +24,7 @@ function mensajeRechazo(r){
     case "ya_inscrito": return reglas.MENSAJE_YA_INSCRITO;
     case "demasiadas_consultas": return reglas.MENSAJE_DEMASIADAS_CONSULTAS;
     case "fuera_de_plazo": return "Las inscripciones no están abiertas en este momento.";
+    case "aforo_lleno": return reglas.MENSAJE_AFORO_LLENO;
     default: return r.mensaje || "No pudimos verificar tu cédula. Revisa tu conexión e intenta de nuevo.";
   }
 }
@@ -67,6 +69,7 @@ export function verificarColaborador(){
       pintar("encontrado");
     } else {
       rechazarColaborador(r);
+      if (r.codigo === "aforo_lleno") cerrarPorAforo();
     }
     return r;
   });

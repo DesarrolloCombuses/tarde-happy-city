@@ -5,7 +5,7 @@ import { inscribir } from "../servicios/inscripciones.js";
 import { agregarHijo, reiniciarHijos, tarjetas, campo, errorDe } from "./hijos.js";
 import { iniciarColaborador, verificarColaborador, colaboradorActual, errorColaborador, rechazarColaborador, reiniciarColaborador } from "./colaborador.js";
 import { irAPaso, pasoActual } from "./pasos.js";
-import { verificarPlazo } from "./plazo.js";
+import { verificarPlazo, cerrarPorAforo } from "./plazo.js";
 import { mostrarMensaje } from "./mensajes.js";
 
 // Inscripción en tres pasos: 1 cédula y celular, 2 todos los hijos, 3 confirmar que están todos y enviar.
@@ -121,6 +121,14 @@ function mostrarRechazo(r){
   }
   if (r.codigo === "demasiadas_consultas"){
     mostrarMensaje("err", reglas.MENSAJE_DEMASIADAS_CONSULTAS);
+    return;
+  }
+  if (r.codigo === "aforo_lleno"){
+    // Sin cupos para nadie (cada inscripción ocupa al menos 2): se cierra el formulario.
+    // Si quedan algunos pero no alcanzan para todos los hijos, se avisa en el paso de los hijos.
+    if ((r.libres || 0) < 2){ cerrarPorAforo(); return; }
+    irAPaso(2);
+    mostrarMensaje("err", reglas.mensajeAforoInsuficiente(r.libres, r.ocupa));
     return;
   }
   if (r.codigo === "fuera_de_plazo"){
